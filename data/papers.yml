@@ -277,6 +277,25 @@ papers:
       # preprint → shows the PsyArXiv "Preprint" badge in the OA slot automatically
     abstract: >-
       To test for unconscious processing, researchers typically compare measures of a stimulus's influence on behavior with measures of awareness of that stimulus. Three common hypotheses are often tested: whether influence is significant while awareness is not (group-level dissociation), whether both measures are independent across participants (correlation), or whether influence persists when awareness is extrapolated to be zero (regression intercept). Conventional analyses suffer from three well-known methodological limitations: First, both measures often differ in scale and number of trials, complicating meaningful comparisons of their relative sensitivities. Second, analyses based on participant-level sensitivities ignore measurement error, which attenuates correlations and inflates regression intercepts, leading to misleading evidence for unconscious processing. Third, the correlation hypothesis requires evidence of null association, but conventional significance tests provide limited evidence for the absence of an effect. To address these problems, we introduce a multilevel signal detection theory (SDT) model that jointly analyzes trial-level responses from both measures and allows all three hypotheses to be tested directly while accounting for measurement error. The model supports both frequentist and Bayesian estimation, allowing researchers to run non-superiority tests and quantify evidence for null hypotheses using Bayes factors. We illustrate this approach through reanalyses of three published studies on unconscious processing. The {uSDT} R package provides an accessible way to fit the joint multilevel SDT model and evaluate all three hypotheses more rigorously.
+  - id: continuous-tracking
+    thread: validity
+    year: 2026
+    title: Continuous tracking of subjective visibility
+    authors: López-Machuca, M., Sanabria, D., & Garre-Frutos, F.
+    venue: PsyArXiv
+    preprint: true
+    url: https://osf.io/preprints/psyarxiv/8br3y
+    date: "2026/11/25"           # Submitted; in PsyArXiv moderation → confirm the posting date once approved
+    tags: [visual awareness, motion-induced blindness]
+    keywords: [Motion-induced blindness, Visual awareness, Subjective visibility, Temporal experience tracing, Continuous reports]
+    osf:
+      # Preregistered after data collection and before the data were accessed (as the manuscript states).
+      prereg: https://osf.io/r8h4q
+      materials: https://doi.org/10.5281/zenodo.24543404
+      data: https://github.com/franfrutos/continuous_tracking/tree/main/Input/sessions
+      code: https://github.com/franfrutos/continuous_tracking/tree/main/scripts
+    abstract: >-
+      A salient target can vanish from awareness for seconds, right before our eyes, when a pattern moves around it. Does the target switch off like a light, or does it fade away? This phenomenon, known as motion-induced blindness (MIB), is often described as an all-or-none experience, but this characterization rests largely on measures that capture only whether the target is visible or invisible, rather than how its visibility changes over time. In a preregistered experiment, we measured target visibility using classic button presses, a concurrent continuous measure (a slider moved while viewing the display), and a retrospective measure, Temporal Experience Tracing (TET), in which participants reconstructed their experience after each trial. All three methods were reliable, sensitive to a manipulation of target visibility (its eccentricity), and highly correlated across participants. Beyond mean visibility, the continuous methods captured how visibility changed over time. Using the slider, participants tracked an objective change in visibility with a lag of only 0.2 s. Computational modeling of subjective visibility dynamics revealed that visibility neither switched off like a light nor simply faded away, but instead shifted gradually between two alternating states. Traces reconstructed from memory were less precise and less extreme than online reports, yet most parameters describing these dynamics were correlated across methods. Continuous reports thus capture what button presses cannot, and what people report online and reconstruct from memory share not only how visible the target was, but also aspects of how its visibility changed over time.
   - id: choose-your-own-pas
     thread: validity
     year: 2026
