@@ -189,23 +189,22 @@ papers:
       Stimuli predicting rewards are more likely to capture attention, even when they are not relevant to our current goals. Individual differences in value-modulated attentional capture (VMAC) have been associated with various psychopathological conditions in the scientific literature. However, the claim that this attentional bias can predict individual differences requires further exploration of the psychometric properties of the most common experimental paradigms. The current study replicated the VMAC effect in a large online sample (N = 182) and investigated the internal consistency, with a design that allowed us to measure the effect during learning (rewarded phase) and after acquisition, once feedback was omitted (unrewarded phase). Through the rewarded phase there was gradual increase of the VMAC effect, which did not decline significantly throughout the unrewarded phase. Furthermore, we conducted a reliability multiverse analysis for 288 different data preprocessing specifications across both phases. Specifications including more blocks in the analysis led to better reliability estimates in both phases, while specifications that removed more outliers also improved reliability, suggesting that specifications with more, but less noisy, trials led to better reliability estimates. Nevertheless, in most instances, especially those considering fewer blocks of trials, reliability estimates fell below the minimum recommended thresholds for research on individual differences. Given the present results, we encourage researchers working on VMAC to take into account reliability when designing studies aimed at capturing individual differences and provide recommendations to improve methodological practices.
   - id: ior-learned-value
     thread: learning
-    year: 2024
-    title: Inhibition of Return and Learned Value
+    year: in press
+    title: Inhibition of return and learned value
     authors: Garre-Frutos, F., & Lupiáñez, J.
-    venue: PsyArXiv
-    preprint: true
-    url: https://osf.io/preprints/psyarxiv/p4m29
-    date: "2024/06/19"           # PsyArXiv posting date of the cited version → ordering + citation_publication_date
+    venue: Psicológica
+    url: https://osf.io/preprints/psyarxiv/p4m29   # Preprint read-link until the final DOI is out
     tags: [IOR, reward learning]
-    keywords: [Learned value, Selection history, Inhibition of Return, Spatial Cueing]
+    keywords: [Learned value, Selection history, Inhibition of return, Spatial cueing]
     osf:
       prereg: https://osf.io/fa6v9
       materials: https://osf.io/k3byv
       data: https://osf.io/k3byv
       code: https://osf.io/k3byv
-      # preprint → PsyArXiv "Preprint" badge automatically (no oa needed)
+      # Accepted / in press at Psicológica — final access status pending → "in production" gear.
+      production: true
     abstract: >-
-      Salient stimuli automatically attract attention, leading to facilitation effects, but later reduce the likelihood that attention will be recaptured at the same location or by the same object, a phenomenon known as inhibition of return (IOR). Interestingly, IOR is a modulable phenomenon in response to different manipulations of both cue and target. To date, few studies have investigated whether the arbitrary association of an irrelevant dimension (e.g., color) with different levels of reward can affect IOR. In two pre-registered studies, we manipulated the amount of reward associated with a target in a Posner-type task and examined whether such a manipulation affected the IOR effect in a phase in which the participant received feedback on his performance and in a phase in which feedback was omitted. Experiment 1 showed that learned value can modulate the IOR effect only when feedback is omitted. Experiment 2 nominally replicated the previous results, but not statistically. Suspecting a relatively small effect size, we analyzed both experiments together (total N = 100) observing a consistent reduction of the IOR effect for targets associated with high reward compared to those associated with low reward. A meta-analysis of the current and two other conceptually similar published studies further suggests that although value can modulate IOR, the effect size may be small, and a high sample size may be needed to research this topic. These results are discussed in light of recent theories of attentional orienting and return inhibition.
+      Salient stimuli automatically capture attention, leading to facilitation effects, but later reduce the likelihood that attention will be recaptured at the same location or by the same object, a phenomenon known as inhibition of return (IOR). IOR can be modulated by manipulations of both cue and target, but few studies have investigated whether associating a task-irrelevant target feature (its color) with different reward levels affects IOR. In two preregistered experiments, we associated the target color in a Posner-type task with high or low reward to test whether learned value can reduce IOR by increasing target salience, both in a reward phase and in a subsequent no-reward phase. Learned value did not modulate IOR in the reward phase, with Bayesian analyses favoring the absence of the effect (pooled N = 100, BF₀₁ = 8.1). In the no-reward phase, the preregistered analysis combining speed and accuracy revealed a smaller IOR for high-value targets in Experiment 1, but not in Experiment 2. An exploratory pooled analysis of both experiments showed the same pattern as Experiment 1, although the evidence that this pattern differed from the reward phase was weak. A meta-analysis of the current study and two conceptually similar previously published studies suggests that any such effect may be small and require large samples to detect. This study questions whether learned value can reduce IOR when reward is available, and does not fully support a prediction of accounts of IOR as a detection cost or as habituation of the orienting response.
   - thread: distraction
     year: in press
     title: "The capture debate revisited: Proactive or reactive suppression — that is the question"
