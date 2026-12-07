@@ -32,11 +32,14 @@ const person = {
   '@type': 'Person',
   name: SITE.name,
   url: SITE.url + '/',
-  image: SITE.url + SITE.ogImage,
+  image: SITE.url + (SITE.photo || SITE.ogImage),   // the portrait, not the share card
+  description: SITE.description,
   jobTitle: SITE.role,
-  affiliation: { '@type': 'Organization', name: SITE.affiliation },
+  affiliation: { '@type': 'Organization', name: SITE.affiliation, ...(SITE.affiliationUrl ? { url: SITE.affiliationUrl } : {}) },
+  worksFor: { '@type': 'Organization', name: SITE.affiliation, ...(SITE.affiliationUrl ? { url: SITE.affiliationUrl } : {}) },
+  alumniOf: (SITE.alumniOf || []).map((name) => ({ '@type': 'CollegeOrUniversity', name })),
   knowsAbout: SITE.keywords || [],
-  sameAs: Object.values(SITE.profiles || {}),
+  sameAs: Object.values(SITE.profiles || {}).filter(Boolean),
 };
 // Escape "<" so nothing can close the <script> early (still valid JSON).
 const jsonLd = JSON.stringify(person).replace(/</g, '\\u003c');
