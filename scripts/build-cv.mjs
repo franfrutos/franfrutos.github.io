@@ -232,7 +232,7 @@ function headerTyp(h, { contactIcons = null, tagline = null } = {}) {
 const SHORT = {
   eduFieldIds: ['phd'],                                     // MSc/BSc render bare
   awards: ['santander-postdoc', 'bridging', 'rldm', 'sepex-outreach', 'fpu', 'eebb', 'end-of-degree'],
-  preprints: ['counting-suppression', 'multilevel-sdt', 'explicit-knowledge', 'load-distractors', 'choose-your-own-pas'],
+  preprints: ['counting-suppression', 'multilevel-sdt', 'explicit-knowledge', 'load-distractors'],
   // Leadership first (Co-PI), then thematic relevance, then the international
   // collaboration grant (Theeuwes visiting scholarship). Any future PI/Co-PI
   // project should be added here with high priority.
@@ -319,7 +319,8 @@ function typstBodyShort(cv, papers) {
   out += daggerLegend(published);
 
   out += section('Selected Preprints & Ongoing Work');
-  const preprints = byId(papers, SHORT.preprints).sort(byDateDesc);   // ids select; date orders
+  // ids select, date orders; a paper that has since been accepted moves to Publications instead.
+  const preprints = byId(papers.filter((p) => !isPublished(p)), SHORT.preprints).sort(byDateDesc);
   preprints.forEach((p) => { out += pubItem(p, { badges: false }); });
   out += daggerLegend(preprints);
 
