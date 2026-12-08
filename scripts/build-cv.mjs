@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as yaml from './vendor/js-yaml.mjs';
-import { LOGO, BADGES, byDateDesc, preprintServer, DAG_TITLE, STAGE1_TIP } from './_shared.mjs';
+import { LOGO, BADGES, byDateDesc, preprintServer, DAG_TITLE, STAGE1_TIP, withPsyArxiv } from './_shared.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -445,7 +445,7 @@ function typstBody(cv, papers) {
 
 function build() {
   const cv = readYaml('data/cv.yml');
-  const { papers } = readYaml('data/papers.yml');
+  const papers = withPsyArxiv(readYaml('data/papers.yml').papers);
   const pIdx = process.argv.indexOf('--profile');
   const profile = pIdx !== -1 ? process.argv[pIdx + 1] : 'all';   // full | short | all
   // Generate the WHOLE cv/cv.qmd (front matter + inlined Typst body). It used to
@@ -624,7 +624,7 @@ const secHtml = (title, inner) => '<section class="cv-sec"><div class="sec-label
 
 function buildHtml() {
   const cv = readYaml('data/cv.yml');
-  const { papers } = readYaml('data/papers.yml');
+  const papers = withPsyArxiv(readYaml('data/papers.yml').papers);
   const published = papers.filter(isPublished).slice().sort(byDateDesc);
   const ongoing = papers.filter((p) => !isPublished(p)).slice().sort(byDateDesc);
   const h = cv.header;

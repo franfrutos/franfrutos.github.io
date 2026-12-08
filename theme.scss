@@ -475,6 +475,16 @@ html.fgf-dark [data-site] .abstract-body { color: #c4c9d2; }
 // Flex down the whole chain (wrapper + embed + its <a>) removes the inline
 // baseline gap so the donut centers optically on the OSF pill row. The inner
 // selectors out-specify Altmetric's own .altmetric-embed rules.
+// Right-hand group of the badge row: PsyArXiv views/downloads, then the Altmetric donut.
+// On narrow screens it takes its own line, counts left and donut right.
+.hb-right { margin-left: auto; display: inline-flex; align-items: center; gap: 16px; }
+.hb-right .fgf-alt { margin-left: auto; }
+@media (max-width: 760px) { .hb-right { margin-left: 0; width: 100%; } }
+.pp-stats { display: inline-flex; align-items: center; gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink3); cursor: default; }
+.pp-stat { display: inline-flex; align-items: center; white-space: nowrap; }
+.pp-stat i { color: var(--accent); font-size: 12px; margin-right: 7px; }
+.pp-stat b { color: var(--ink2); font-weight: 600; font-size: 12px; letter-spacing: .02em; margin-right: 5px; }
+
 .fgf-alt,
 .fgf-alt .altmetric-embed,
 .fgf-alt .altmetric-embed a { display: flex; align-items: center; }

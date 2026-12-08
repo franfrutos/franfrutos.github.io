@@ -8,7 +8,7 @@
  * _quarto.yml pre-render) and are git-ignored. No npm install — the YAML parser
  * is vendored at scripts/vendor/js-yaml.mjs.
  */
-import { byDateDesc, preprintServer, paperSlug } from './_shared.mjs';
+import { byDateDesc, preprintServer, paperSlug, withPsyArxiv } from './_shared.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -40,7 +40,7 @@ function buildResearch() {
   const { threads, papers: all } = readYaml('data/papers.yml');
   // `cvOnly: true` keeps a manuscript in the CV (build-cv reads papers.yml
   // directly) but off the website — for work with no preprint to link to yet.
-  const papers = all.filter((p) => !p.cvOnly);
+  const papers = withPsyArxiv(all.filter((p) => !p.cvOnly));
   const sw = Object.fromEntries(softwareList().map((s) => [s.id, s]));
   const ids = new Set(threads.map((t) => t.id));
   papers.forEach((p) => { if (!ids.has(p.thread)) console.error('  ✗ paper "' + p.title + '" has unknown thread: "' + p.thread + '"'); });
@@ -50,7 +50,7 @@ function buildResearch() {
     pubs: papers.filter((p) => p.thread === t.id).map((p) => {
       const pub = { year: str(p.year), title: p.title, authors: p.authors, venue: p.venue, isPreprint: !!p.preprint, server: preprintServer(p).name };
       ['url', 'doi', 'slug', 'osf', 'tags', 'keywords', 'abstract', 'bibtex', 'ris',
-       'volume', 'issue', 'pages', 'articleno', 'status', 'date', 'aliases'].forEach((k) => { if (p[k] != null) pub[k] = p[k]; });
+       'volume', 'issue', 'pages', 'articleno', 'status', 'date', 'aliases', 'psyarxiv'].forEach((k) => { if (p[k] != null) pub[k] = p[k]; });
       if (sw[p.software]) pub.software = sw[p.software];
       return pub;
     }).sort(byDateDesc),

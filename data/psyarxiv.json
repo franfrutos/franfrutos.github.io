@@ -1,0 +1,93 @@
+{
+  "source": "https://www.psyarxiv.org/api/v1/",
+  "preprints": {
+    "7jrqm": {
+      "version": 1,
+      "firstPosted": "2026/11/08",
+      "versionPosted": "2026/11/08",
+      "views": 127,
+      "downloads": 111,
+      "publicationDoi": null
+    },
+    "8br3y": {
+      "version": 1,
+      "firstPosted": "2026/11/27",
+      "versionPosted": "2026/11/27",
+      "views": 22,
+      "downloads": 67,
+      "publicationDoi": null
+    },
+    "c4fw7": {
+      "version": 2,
+      "firstPosted": "2026/09/21",
+      "versionPosted": "2026/09/23",
+      "views": 78,
+      "downloads": 1008,
+      "publicationDoi": null
+    },
+    "ke6jq": {
+      "version": 1,
+      "firstPosted": "2026/11/20",
+      "versionPosted": "2026/11/20",
+      "views": 52,
+      "downloads": 89,
+      "publicationDoi": null
+    },
+    "n7zuw": {
+      "version": 3,
+      "firstPosted": "2025/11/14",
+      "versionPosted": "2026/06/05",
+      "views": 279,
+      "downloads": 612,
+      "publicationDoi": null
+    },
+    "p4m29": {
+      "version": 3,
+      "firstPosted": "2024/06/19",
+      "versionPosted": "2026/12/02",
+      "views": 197,
+      "downloads": 642,
+      "publicationDoi": null
+    },
+    "r62pa": {
+      "version": 2,
+      "firstPosted": "2026/06/07",
+      "versionPosted": "2026/09/21",
+      "views": 450,
+      "downloads": 468,
+      "publicationDoi": null
+    },
+    "rkpb8": {
+      "version": 4,
+      "firstPosted": "2025/05/24",
+      "versionPosted": "2026/06/21",
+      "views": 209,
+      "downloads": 437,
+      "publicationDoi": null
+    },
+    "uwge3": {
+      "version": 3,
+      "firstPosted": "2026/03/21",
+      "versionPosted": "2026/11/18",
+      "views": 491,
+      "downloads": 693,
+      "publicationDoi": null
+    },
+    "xkaw6": {
+      "version": 1,
+      "firstPosted": "2026/04/23",
+      "versionPosted": "2026/04/23",
+      "views": 69,
+      "downloads": 377,
+      "publicationDoi": null
+    },
+    "xq2h8": {
+      "version": 5,
+      "firstPosted": "2025/04/03",
+      "versionPosted": "2026/11/10",
+      "views": 483,
+      "downloads": 927,
+      "publicationDoi": null
+    }
+  }
+}

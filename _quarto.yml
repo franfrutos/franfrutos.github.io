@@ -3,6 +3,7 @@ project:
   output-dir: _site
   pre-render:
     - node scripts/build-meta.mjs
+    - node scripts/sync-psyarxiv.mjs
     - node scripts/build-data.mjs
     - node scripts/geocode-cities.mjs
     - node scripts/build-og.mjs

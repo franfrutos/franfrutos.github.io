@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { LOGO, BADGES, SITE, paperSlug, preprintServer, DAG_TITLE, STAGE1_TIP } from './_shared.mjs';
+import { LOGO, BADGES, SITE, paperSlug, preprintServer, DAG_TITLE, STAGE1_TIP, psyarxivId } from './_shared.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, '..');
@@ -218,8 +218,19 @@ function paperHead(p) {
 function altmetricDoi(p) {
   const d = citeDoi(p);
   if (d) return d.replace(/_v\d+$/, '');
-  const m = (p.url || '').match(/psyarxiv\/([a-z0-9]+)/i);
-  return m ? '10.31234/osf.io/' + m[1] : '';
+  const id = psyarxivId(p);
+  return id ? '10.31234/osf.io/' + id : '';
+}
+
+// Views and downloads of the PsyArXiv preprint (from the API, via data/psyarxiv.json),
+// for any paper whose read-link is on PsyArXiv. Pushed to the right of the badge row.
+const fmtCount = (n) => Number(n).toLocaleString('en-US');
+function preprintStats(p) {
+  const s = p.psyarxiv;
+  if (!s || s.views == null || s.downloads == null) return '';
+  return '<span class="pp-stats" title="Views and downloads of the preprint on PsyArXiv">' +
+    '<span class="pp-stat"><i class="fa-solid fa-eye"></i><b>' + fmtCount(s.views) + '</b> views</span>' +
+    '<span class="pp-stat"><i class="fa-solid fa-file-arrow-down"></i><b>' + fmtCount(s.downloads) + '</b> downloads</span></span>';
 }
 
 function renderPaper(p, threadTitle, prev, next) {
@@ -267,13 +278,16 @@ function renderPaper(p, threadTitle, prev, next) {
 '    <p style="margin:0; display:flex; align-items:center; gap:12px; flex-wrap:wrap;"><span style="font-style:italic; font-family:\'Source Serif 4\',serif; font-size:20px; color:var(--accent);">' + esc(p.venue) + '</span>' + preprintTag + statusTag + '</p>\n' +
 '    <div class="h-actions">' + primary + pdfBtn + zotero + '<a href="#cite" class="h-btn h-btn-ghost"><i class="fa-solid fa-quote-right"></i> Cite</a></div>\n' +
 '    <div class="h-badges" style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">' + badgesHTML(p) + softwarePill(p.software) +
+      // Right-hand group: PsyArXiv views/downloads, then the Altmetric donut. Kept together so
+      // on narrow screens they share their own line (counts left, donut right).
+      ((preprintStats(p) || altmetricDoi(p)) ? '<span class="hb-right">' + preprintStats(p) : '') +
       // Official Altmetric embed (their public API needs a key since Nov 2025, so a
       // fully site-themed badge isn't possible client-side). The donut's colors are
       // Altmetric's data encoding — .fgf-alt in theme.scss integrates the rest
       // (size, alignment, hover) with the badge row. Hidden when there are no mentions.
       (altmetricDoi(p)
-        ? '<span class="fgf-alt" style="margin-left:auto;"><span class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-link-target="_blank" data-hide-no-mentions="true" data-doi="' + esc(altmetricDoi(p)) + '"></span></span>'
-        : '') + '</div>\n' +
+        ? '<span class="fgf-alt"><span class="altmetric-embed" data-badge-type="donut" data-badge-popover="left" data-link-target="_blank" data-hide-no-mentions="true" data-doi="' + esc(altmetricDoi(p)) + '"></span></span>'
+        : '') + ((preprintStats(p) || altmetricDoi(p)) ? '</span>' : '') + '</div>\n' +
 '  </div></header>\n\n  ' + abstractSection + softwareSection(p.software) + '\n\n' +
 '  <section id="cite" style="padding:48px 0 0;"><div class="sec-label"><span></span><h2>How to cite</h2></div>\n' +
 '    <div class="cite-card" id="fgf-cite-card"><div class="cite-head"><div class="cite-tabs">' + tabBtns + '</div><button class="cite-copy"><i class="fa-regular fa-copy"></i> <span>Copy</span></button></div><div id="fgf-cite-body"></div></div>\n  </section>\n\n' +

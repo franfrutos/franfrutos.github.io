@@ -27,7 +27,7 @@ CSS_OUT = os.path.join(ROOT, 'assets', 'icons.css')
 
 # --- the exact icons the site uses (union of HTML + JS-injected) -----------------
 SOLID = ['arrow-up-right-from-square', 'bars', 'briefcase', 'circle-check', 'code',
-         'copy', 'envelope', 'expand', 'file-arrow-down', 'file-pdf', 'flask', 'gear',
+         'copy', 'envelope', 'expand', 'eye', 'file-arrow-down', 'file-pdf', 'flask', 'gear',
          'globe', 'graduation-cap', 'hourglass-half', 'location-dot', 'microphone-lines',
          'moon', 'people-group', 'phone', 'quote-right', 'star', 'sun', 'thumbtack',
          'up-right-from-square', 'xmark']
