@@ -45,7 +45,7 @@ papers:
     preprint: true
     status: Stage 1 under review at PCI RR
     url: https://osf.io/preprints/psyarxiv/ke6jq
-    date: "2026/11/19"           # Submitted; in PsyArXiv moderation → confirm the posting date once approved
+    date: "2026/11/20"           # PsyArXiv posting date
     tags: [distractor suppression, statistical learning]
     keywords: [Distractor suppression, Statistical learning, Working memory, Executive load, Dual task, Registered Report]
     osf:
@@ -284,7 +284,7 @@ papers:
     venue: PsyArXiv
     preprint: true
     url: https://osf.io/preprints/psyarxiv/8br3y
-    date: "2026/11/25"           # Submitted; in PsyArXiv moderation → confirm the posting date once approved
+    date: "2026/11/27"           # PsyArXiv posting date
     tags: [visual awareness, motion-induced blindness]
     keywords: [Motion-induced blindness, Visual awareness, Subjective visibility, Temporal experience tracing, Continuous reports]
     osf:
