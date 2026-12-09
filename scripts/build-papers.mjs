@@ -72,7 +72,7 @@ function softwareSection(s) {
   const cmd = esc(s.install).replace(/(&quot;|")(.*?)(&quot;|")/, '<span class="sw-str">&quot;$2&quot;</span>');
   return '<section style="padding:48px 0 0;"><div class="sec-label"><span></span><h2>Software</h2></div>' +
     '<div class="sw-strip"><img class="sw-hex" src="' + esc(s.logo) + '" alt="' + esc(s.name) + ' hex sticker" width="104" height="120" loading="lazy">' +
-    '<div class="sw-main"><div class="sw-head"><h3 class="sw-name"><span>{</span>' + esc(s.name) + '<span>}</span></h3>' + softwarePill(s) + '</div>' +
+    '<div class="sw-main"><div class="sw-head"><h3 class="sw-name"><span>{</span>' + esc(s.name) + '<span>}</span></h3>' + '<span class="sw-meta">' + softwarePill(s) + (s.downloads ? '<span class="pp-stats" title="Downloads from CRAN (RStudio mirror, via cranlogs)"><span class="pp-stat"><i class="fa-solid fa-file-arrow-down"></i><b>' + Number(s.downloads).toLocaleString('en-US') + '</b> downloads</span></span>' : '') + '</span>' + '</div>' +
     '<p class="sw-tagline">' + esc(s.tagline) + '</p>' +
     '<div class="sw-console"><code><span class="sw-prompt">&gt;</span> ' + cmd + '</code><button class="sw-copy" data-copy="' + esc(s.install) + '" aria-label="Copy install command"><i class="fa-solid fa-copy"></i></button></div>' +
     '<div class="sw-links">' + link(s.website, 'Website') + link(s.code, 'GitHub') + '</div></div></div></section>';

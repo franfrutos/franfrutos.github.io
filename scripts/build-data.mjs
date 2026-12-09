@@ -8,7 +8,7 @@
  * _quarto.yml pre-render) and are git-ignored. No npm install — the YAML parser
  * is vendored at scripts/vendor/js-yaml.mjs.
  */
-import { byDateDesc, preprintServer, paperSlug, withPsyArxiv } from './_shared.mjs';
+import { byDateDesc, preprintServer, paperSlug, withExternal, cranDownloads } from './_shared.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,7 +26,9 @@ function softwareList() {
   const { papers } = readYaml('data/papers.yml');
   return software.filter((s) => s.name).map((s) => {
     const p = papers.find((x) => x.software === s.id);
+    const pkg = ((s.cran || '').match(/package=([A-Za-z0-9.]+)/) || [])[1];
     return { id: s.id, name: s.name, tagline: s.tagline, about: s.about, logo: s.logo, cran: s.cran, install: s.install,
+      downloads: pkg ? cranDownloads(pkg) : null,
       website: s.url, code: s.code, paper: p ? '/research/' + paperSlug(p) + '/' : null };
   });
 }
@@ -40,7 +42,7 @@ function buildResearch() {
   const { threads, papers: all } = readYaml('data/papers.yml');
   // `cvOnly: true` keeps a manuscript in the CV (build-cv reads papers.yml
   // directly) but off the website — for work with no preprint to link to yet.
-  const papers = withPsyArxiv(all.filter((p) => !p.cvOnly));
+  const papers = withExternal(all.filter((p) => !p.cvOnly));
   const sw = Object.fromEntries(softwareList().map((s) => [s.id, s]));
   const ids = new Set(threads.map((t) => t.id));
   papers.forEach((p) => { if (!ids.has(p.thread)) console.error('  ✗ paper "' + p.title + '" has unknown thread: "' + p.thread + '"'); });

@@ -58,20 +58,44 @@ export const psyarxivId = (p) => {
   return m ? m[1].toLowerCase() : null;
 };
 
-// Merge data/psyarxiv.json (written by sync-psyarxiv.mjs from the PsyArXiv API) into the
-// papers: a preprint takes the posting date of its latest version, and every paper whose
-// read-link is on PsyArXiv carries its views and downloads. Without the file, nothing changes.
-export function withPsyArxiv(papers) {
-  let px = {};
-  try { px = JSON.parse(fs.readFileSync(path.join(here, '../data/psyarxiv.json'), 'utf8')).preprints || {}; } catch { return papers; }
+const readData = (f) => { try { return JSON.parse(fs.readFileSync(path.join(here, '../data', f), 'utf8')); } catch { return {}; } };
+// A paper's journal DOI (preprint DOIs excluded), lower-case, from `doi:` or a doi.org url.
+export const journalDoi = (p) => {
+  const d = String(p.doi || (String(p.url || '').match(/doi\.org\/(.+)$/) || [])[1] || '').toLowerCase().replace(/^https?:\/\/(dx\.)?doi\.org\//, '');
+  return d && !/^10\.(31234|1101|64898)\//.test(d) ? d : '';
+};
+
+// Merge what the pre-render syncs fetched into the papers (papers.yml always wins):
+//   data/psyarxiv.json (sync-psyarxiv.mjs): a preprint takes the posting date of its latest
+//     version; a paper whose read-link is on PsyArXiv carries its views and downloads.
+//   data/sources.json (sync-sources.mjs): a paper with a journal DOI gets the volume, issue,
+//     pages / article number and issued date that papers.yml leaves out, from Crossref; an
+//     "in press" paper that already has its DOI takes the issued year.
+// Without the files, nothing changes.
+export function withExternal(papers) {
+  const px = readData('psyarxiv.json').preprints || {};
+  const cr = readData('sources.json').crossref || {};
   return papers.map((p) => {
+    const q = { ...p };
     const rec = px[psyarxivId(p)];
-    if (!rec) return p;
-    const q = { ...p, psyarxiv: { version: rec.version, views: rec.views, downloads: rec.downloads } };
-    if (p.preprint && rec.versionPosted) q.date = rec.versionPosted;
+    if (rec) {
+      q.psyarxiv = { version: rec.version, views: rec.views, downloads: rec.downloads };
+      if (p.preprint && rec.versionPosted) q.date = rec.versionPosted;
+    }
+    const c = cr[journalDoi(p)];
+    if (c) {
+      if (q.volume == null && c.volume) q.volume = c.volume;
+      if (q.issue == null && c.issue) q.issue = c.issue;
+      if (q.pages == null && q.articleno == null) { if (c.pages) q.pages = c.pages; else if (c.articleNumber) q.articleno = c.articleNumber; }
+      if (q.date == null && c.issued && c.issued.length === 10) q.date = c.issued;
+      if (!/^\d/.test(String(q.year)) && c.issued) q.year = Number(c.issued.slice(0, 4));
+    }
     return q;
   });
 }
+
+// CRAN downloads of a package (cranlogs, via sync-sources.mjs), or null.
+export const cranDownloads = (pkg) => { const c = (readData('sources.json').cran || {})[pkg]; return c ? c.downloads : null; };
 
 // The "hills" wordmark mark, shown in the page navs.
 export const LOGO = '<svg width="37" height="21" viewBox="0 0 38 22" fill="none" aria-hidden="true" style="display:block; overflow:visible; transform:translateY(-1px);"><path d="M3,17.4 C9,17.4 10,9.2 18,8.2 C25,7.4 30,7.2 35,7" fill="none" style="stroke:var(--ink3); stroke-width:1.3; opacity:.6;" stroke-linecap="round"></path><circle cx="35" cy="7" r="2.9" fill="none" style="stroke:var(--ink3); stroke-width:1; opacity:.55;"></circle><circle cx="35" cy="7" r="1.3" style="fill:var(--ink3); opacity:.6;"></circle><line x1="2" y1="18" x2="34" y2="18" style="stroke:var(--ink3); stroke-width:.9; opacity:.3;"></line><path d="M2,18 C5.5,18 5.5,8.5 9,8.5 C12.5,8.5 12.5,18 16,18 Z" style="fill:var(--ink3); opacity:.42;"></path><path d="M9,18 C13,18 13,5 17,5 C21,5 21,18 25,18 Z" style="fill:var(--logo-ocre); opacity:.52;"></path><path d="M18,18 C21.5,18 21.5,9.5 25,9.5 C28.5,9.5 28.5,18 32,18 Z" style="fill:var(--accent); opacity:.42;"></path></svg>';

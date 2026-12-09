@@ -165,7 +165,7 @@
         '<div class="sw-body">' +
           '<img class="sw-hex" src="' + esc(s.logo) + '" alt="' + esc(s.name) + ' hex sticker" width="122" height="141" loading="lazy">' +
           '<div class="sw-main">' +
-            '<div class="sw-head"><h4 class="sw-name"><span>{</span>' + esc(s.name) + '<span>}</span></h4>' + softwarePillHTML(s) + '</div>' +
+            '<div class="sw-head"><h4 class="sw-name"><span>{</span>' + esc(s.name) + '<span>}</span></h4>' + '<span class="sw-meta">' + softwarePillHTML(s) + (s.downloads ? '<span class="pp-stats" title="Downloads from CRAN (RStudio mirror, via cranlogs)"><span class="pp-stat"><i class="fa-solid fa-file-arrow-down"></i><b>' + Number(s.downloads).toLocaleString('en-US') + '</b> downloads</span></span>' : '') + '</span>' + '</div>' +
             '<p class="sw-tagline">' + esc(s.tagline) + '</p>' +
             '<p class="sw-about">' + esc(s.about) + '</p>' +
           '</div>' +
