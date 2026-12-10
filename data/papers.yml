@@ -301,7 +301,8 @@ papers:
     title: "Choose your own PAS? Quantitative and qualitative validity evidence for the Perceptual Awareness Scale"
     authors: Franco-Martínez, A., Ferrer-Mendieta, A., Peiro-Lanchares, C., Vadillo, M. A., & Garre-Frutos, F.
     venue: Neuroscience of Consciousness
-    url: https://www.psyarxiv.org/preprint/n7zuw   # Preprint read-link until the final DOI is out
+    doi: 10.1093/nc/niag098   # assigned in production; used once Crossref registers it (the site then links it instead of the preprint)
+    url: https://www.psyarxiv.org/preprint/n7zuw   # Preprint read-link until the DOI is registered
     tags: [PAS, awareness, validity]
     keywords: [perceptual awareness scale, validity, psychometrics, unconscious processing]
     osf:

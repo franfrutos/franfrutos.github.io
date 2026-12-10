@@ -62,7 +62,10 @@ for (const doi of journalDois) {
       issued: dateOf((m.issued || {})['date-parts']),
     };
     cr++;
-  } catch (e) { warn('Crossref ' + doi + ' not refreshed (' + e.message + ')'); }
+  } catch (e) {
+    if (/404/.test(e.message) && !cache.crossref[doi]) warn(doi + ' is not registered with Crossref yet: the site keeps the preprint link until it is');
+    else warn('Crossref ' + doi + ' not refreshed (' + e.message + ')');
+  }
 }
 // papers.yml values that disagree with Crossref (papers.yml wins on the site; this only flags it)
 for (const p of papers) {

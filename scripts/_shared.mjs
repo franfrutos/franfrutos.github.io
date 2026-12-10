@@ -82,7 +82,13 @@ export function withExternal(papers) {
       q.psyarxiv = { version: rec.version, views: rec.views, downloads: rec.downloads };
       if (p.preprint && rec.versionPosted) q.date = rec.versionPosted;
     }
-    const c = cr[journalDoi(p)];
+    const jd = journalDoi(p);
+    const c = cr[jd];
+    // A DOI Crossref does not know yet (assigned in production, not registered): keep it out
+    // of links, citations and Zotero until it resolves, so nothing points at a dead DOI.
+    if (jd && !c && p.doi) { delete q.doi; q.doiPending = jd; }
+    // Once registered, an in-press paper still linking to its preprint switches to the DOI.
+    if (c && psyarxivId(p) && p.doi) q.url = 'https://doi.org/' + jd;
     if (c) {
       if (q.volume == null && c.volume) q.volume = c.volume;
       if (q.issue == null && c.issue) q.issue = c.issue;
