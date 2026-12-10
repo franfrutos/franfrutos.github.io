@@ -1,6 +1,7 @@
 {
   "crossref": {
     "10.1007/s00426-025-02115-2": {
+      "type": "journal-article",
       "journal": "Psychological Research",
       "volume": "89",
       "issue": "3",
@@ -9,6 +10,7 @@
       "issued": "2025/04/16"
     },
     "10.1093/nc/niaf046": {
+      "type": "journal-article",
       "journal": "Neuroscience of Consciousness",
       "volume": "2026",
       "issue": "1",
@@ -17,6 +19,7 @@
       "issued": "2026"
     },
     "10.3758/s13420-025-00676-1": {
+      "type": "journal-article",
       "journal": "Learning & Behavior",
       "volume": "53",
       "issue": "4",
@@ -25,6 +28,7 @@
       "issued": "2025/05/14"
     },
     "10.3758/s13423-025-02734-1": {
+      "type": "journal-article",
       "journal": "Psychonomic Bulletin & Review",
       "volume": "32",
       "issue": "6",
@@ -33,6 +37,7 @@
       "issued": "2025/07/16"
     },
     "10.3758/s13423-026-02964-x": {
+      "type": "journal-article",
       "journal": "Psychonomic Bulletin & Review",
       "volume": "33",
       "issue": "7",
@@ -41,6 +46,7 @@
       "issued": "2026/09/18"
     },
     "10.3758/s13428-023-02329-5": {
+      "type": "journal-article",
       "journal": "Behavior Research Methods",
       "volume": "56",
       "issue": "6",
@@ -49,6 +55,7 @@
       "issued": "2024/01/09"
     },
     "10.3758/s13428-025-02865-2": {
+      "type": "journal-article",
       "journal": "Behavior Research Methods",
       "volume": "58",
       "issue": "1",

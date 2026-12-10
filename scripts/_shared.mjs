@@ -83,7 +83,9 @@ export function withExternal(papers) {
       if (p.preprint && rec.versionPosted) q.date = rec.versionPosted;
     }
     const jd = journalDoi(p);
-    const c = cr[jd];
+    // Crossref's "pending publication" record (DOI pre-registered at acceptance, resolving to an
+    // intent page) is not the article yet: treat it as not registered.
+    const c = cr[jd] && cr[jd].type !== 'pending-publication' ? cr[jd] : null;
     // A DOI Crossref does not know yet (assigned in production, not registered): keep it out
     // of links, citations and Zotero until it resolves, so nothing points at a dead DOI.
     if (jd && !c && p.doi) { delete q.doi; q.doiPending = jd; }

@@ -54,6 +54,7 @@ for (const doi of journalDois) {
   try {
     const m = (await getJson('https://api.crossref.org/works/' + encodeURIComponent(doi))).message;
     cache.crossref[doi] = {
+      type: m.type || null,   // 'pending-publication' = accepted, DOI pre-registered, not out yet
       journal: ((m['container-title'] || [])[0] || '').replace(/&amp;/g, '&') || null,
       volume: m.volume || null,
       issue: m.issue || null,
@@ -63,7 +64,7 @@ for (const doi of journalDois) {
     };
     cr++;
   } catch (e) {
-    if (/404/.test(e.message) && !cache.crossref[doi]) warn(doi + ' is not registered with Crossref yet: the site keeps the preprint link until it is');
+    if (/404/.test(e.message) && !cache.crossref[doi]) warn(doi + ' has no published-article record in Crossref yet: the site keeps the preprint link until it does');
     else warn('Crossref ' + doi + ' not refreshed (' + e.message + ')');
   }
 }
